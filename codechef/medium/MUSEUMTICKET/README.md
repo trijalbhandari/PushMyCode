@@ -54,7 +54,7 @@ Output
 **Language:** c_cpp  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-09T15:14:49.107Z  
+**Submitted:** 2026-12-09T15:18:17.199Z  
 
 ```c_cpp
 #include <bits/stdc++.h>
@@ -62,6 +62,23 @@ using namespace std;
 
 int main() {
 	// your code goes here
+	int T;
+	cin>>T;
+while (T--){
+    int N;
+    cin >> N;
+    int cheapest = INT_MAX;
+    int total = 0;
+    for (int day = 0; day<N; ++day){
+        int price;
+        cin>> price;
+        cheapest = min(cheapest,price);
+        total += cheapest;
+        
+    }
+    cout << total << '\n';
+}
+    return 0;
 
 }
 
