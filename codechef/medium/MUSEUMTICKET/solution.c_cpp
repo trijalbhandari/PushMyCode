@@ -3,5 +3,22 @@ using namespace std;
 
 int main() {
 	// your code goes here
+	int T;
+	cin>>T;
+while (T--){
+    int N;
+    cin >> N;
+    int cheapest = INT_MAX;
+    int total = 0;
+    for (int day = 0; day<N; ++day){
+        int price;
+        cin>> price;
+        cheapest = min(cheapest,price);
+        total += cheapest;
+        
+    }
+    cout << total << '\n';
+}
+    return 0;
 
 }
