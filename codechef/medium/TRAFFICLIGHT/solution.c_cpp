@@ -3,5 +3,10 @@ using namespace std;
 
 int main() {
 	// your code goes here
+int G,R,T;
+cin>>G>> R>> T;
+int elapsed = T % (G + R);
+cout<< (elapsed < G ? "GREEN" : "RED")<< '\n';
+return 0;
 
 }
