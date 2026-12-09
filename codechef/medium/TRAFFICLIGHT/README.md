@@ -61,7 +61,7 @@ The light is green from time $0$ until time $3$, red from time $3$ until time $7
 **Language:** c_cpp  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-09T15:11:13.095Z  
+**Submitted:** 2026-12-09T15:13:40.244Z  
 
 ```c_cpp
 #include <bits/stdc++.h>
@@ -69,6 +69,11 @@ using namespace std;
 
 int main() {
 	// your code goes here
+int G,R,T;
+cin>>G>> R>> T;
+int elapsed = T % (G + R);
+cout<< (elapsed < G ? "GREEN" : "RED")<< '\n';
+return 0;
 
 }
 
