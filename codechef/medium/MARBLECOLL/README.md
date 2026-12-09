@@ -56,7 +56,7 @@ Output
 **Language:** c_cpp  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-09T15:19:30.133Z  
+**Submitted:** 2026-12-09T15:21:10.628Z  
 
 ```c_cpp
 #include <bits/stdc++.h>
@@ -64,7 +64,27 @@ using namespace std;
 
 int main() {
 	// your code goes here
+int T;
+cin>>T;
+while (T--){
+    int N;
+    cin>>N;
+    vector<int> prices(N);
+        for (int &price : prices) {
+            cin >> price;
+        }
 
+        int tradeCost = 2 * (*min_element(prices.begin(), prices.end()));
+        int total = 0;
+
+        for (int price : prices) {
+            total += min(price, tradeCost);
+        }
+
+        cout << total << '\n';
+    }
+
+    return 0;
 }
 
 ```
