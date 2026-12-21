@@ -52,47 +52,38 @@ Note that 'A' and 'a' are treated as two different characters.
 ## Solution
 
 **Language:** C++  
-**Runtime:** 3 ms (beats 69.91%)  
-**Memory:** 10.7 MB (beats 85.55%)  
-**Submitted:** 2026-12-21T08:06:16.569Z  
+**Runtime:** 5 ms (beats 29.35%)  
+**Memory:** 10.7 MB (beats 78.54%)  
+**Submitted:** 2026-12-21T08:20:57.451Z  
 
 ```cpp
 class Solution {
 public:
-
-    static bool cmp(pair<int,char> x, pair<int,char> y) {
-        return x.first > y.first;
-    }
-
+static bool cmp(pair<int,char>x,pair<int,char>y){
+    return x.first>y.first;
+}
     string frequencySort(string s) {
-
-        unordered_map<char,int> m;
-
+        unordered_map<char,int>m;
         for(int i = 0; i < s.size(); i++) {
-            m[s[i]]++;
-        }
-
-        vector<pair<int,char>> vp;
-
-        for(auto i : m) {
-            vp.push_back({i.second, i.first});
-        }
-
-        sort(vp.begin(), vp.end(), cmp);
-
-        string ans = "";
-
-        for(int i = 0; i < vp.size(); i++) {
-
-            int f = vp[i].first;
-            char c = vp[i].second;
-
-            for(int j = 0; j < f; j++) {
-                ans.push_back(c);
-            }
-        }
-
-        return ans;
+        char c=s[i];
+        m[c]=m[c]+1;
+         }
+         priority_queue<pair<int,char>>pq;
+         for(auto i:m){
+            pq.push({i.second,i.first});
+         } 
+       string ans;
+         while(!pq.empty()){
+      pair<int,char>p;
+   p=pq.top();
+      pq.pop();
+      char c=p.second;
+      int f=p.first;
+      for(int j=1;j<=f;j++)
+        ans.push_back(c);
+      
+         }
+         return ans;
     }
 };
 ```
